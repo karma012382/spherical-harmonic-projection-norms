@@ -1,0 +1,91 @@
+{
+  "title": "Spherical harmonic projection norms and Chebyshev thresholds",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "KΛRMA Research"
+    }
+  ],
+  "description": "<p>For a real form of degree m ≥ 2, the sharp bound on each harmonic projection across dimensions is the absolute value of the corresponding Chebyshev coefficient. Harmonic extension explains why the bound is strict in every finite dimension for positive component degrees. The paper gives exact switching dimensions for selected components, finite quartic kernel certificates and a limiting degree formula for squared zonal kernels. The archive includes a written proof, rational data, an exact Python verifier and Lean 4 proofs of the arithmetic parts.</p><p><strong>AI-Assistance Disclosure</strong></p><p>Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.</p>",
+  "keywords": [
+    "spherical harmonics",
+    "Chebyshev polynomials",
+    "sum of squares",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/karma012382/spherical-harmonic-projection-norms",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1007/BF02572604",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1007/s10107-020-01537-7",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1007/s10107-021-01745-9",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1287/moor.2022.1273",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.25556536",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.1007/BF01456902",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:math/0306163",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:1908.05155",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:2011.04027",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:2105.08432",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:1009.3144",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "arXiv:1902.02406",
+      "scheme": "arxiv",
+      "relation": "references"
+    },
+    {
+      "identifier": "https://encyclopediaofmath.org/wiki/Markov-Bernstein-type_inequalities",
+      "scheme": "url",
+      "relation": "references"
+    }
+  ]
+}

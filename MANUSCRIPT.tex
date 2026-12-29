@@ -1,0 +1,982 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor,microtype}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\pdfgentounicode=1
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\DeclareUnicodeCharacter{039B}{\ensuremath{\Lambda}}
+\newtheoremstyle{statement}{5pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{statement}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\continuepage}[1]{\clearpage\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\definecolor{sea}{HTML}{06695F}
+\definecolor{ink}{HTML}{15324B}
+\newcommand{\org}{K\ensuremath{\Lambda}RMA Research}
+\hypersetup{pdftitle={Spherical harmonic projection norms and Chebyshev thresholds},
+pdfauthor={K\unichar{923}RMA Research},pdfsubject={Real homogeneous polynomials and squared zonal kernels}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\Vert #1\right\Vert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathcal T}
+\newcommand{\tight}{\mathrm{tight}}
+\newcommand{\joint}{\mathrm{joint}}
+\newcommand{\AI}{Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\parttitle}[2]{\clearpage\noindent{\color{sea}\small\bfseries #1}\par
+\smallskip\noindent{\color{ink}\Large\bfseries #2}\par\medskip}
+\newcommand{\ruleline}{\par\noindent{\color{sea}\rule{\linewidth}{0.7pt}}\par}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{myheadings}
+\markright{\small\color{ink}Spherical harmonic projection norms\quad{\color{sea}/}\quad\org}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\small\bfseries\color{sea}ANALYSIS ON THE SPHERE \hfill VERSION 1.0.0}
+\ruleline
+\vspace{5mm}
+{\color{ink}\fontsize{24}{28}\selectfont\bfseries Spherical harmonic projection norms\\and Chebyshev thresholds\par}
+\vspace{4mm}
+{\large\org}\hfill 29 December 2026
+
+\head{Abstract}
+A polynomial can be small on the sphere because its harmonic components
+cancel. How large can one of them be? Extending the boundary values
+harmonically turns each component into a coefficient on a diameter.
+Chebyshev polynomials then give the sharp bound across dimensions.
+A second description, by weighted averages, reveals when the same
+polynomials are extremal in a fixed dimension. We apply these ideas to
+positive kernels, sums of squares and the Laplacian of a convex quartic.
+
+\head{Spaces and normalization}
+Write $V_m$ for real forms of degree $m$ in $d\ge2$ variables restricted to
+$S^{d-1}$, with the uniform norm. The harmonic decomposition is the orthogonal
+sum of the spherical harmonics of degrees $r=m,m-2,\ldots\ge0$ for uniform
+probability measure. Let $\Pi_r$ be the component projection. Set
+\[
+ B_{m,r}(d)=\sup_{0\ne f\in V_m}\frac{\norm{\Pi_r f}_\infty}{\norm{f}_\infty},
+ \qquad B_m(d)=\max_r B_{m,r}(d),\quad
+ M_m=\max_r |t_{m,r}|,\quad t_{m,r}=[t^r]T_m(t).
+\]
+Here $T_m(\cos\theta)=\cos(m\theta)$. The domain $V_m$ matters. Allowing
+every continuous function on the sphere gives a different projection problem.
+
+\head{Main result}
+For every admissible $r$ and fixed $m\ge2$ we have
+\[
+ \lim_{d\to\infty}B_{m,r}(d)=|t_{m,r}|,\qquad
+ B_m(d)<M_m=\sup_{D\ge2}B_m(D).
+\]
+\begin{center}
+\begin{tabular}{@{}c*{11}{r}@{}}\toprule
+$m$&2&3&4&5&6&7&8&9&10&11&12\\
+$M_m$&2&4&8&20&48&112&256&576&1280&2816&6912\\\bottomrule
+\end{tabular}
+\end{center}
+\head{Earlier bounds}
+Slot and Laurent [4, Section 6] proved the analogous statement on the binary
+cube: the smallest constant valid in every dimension is given by the same
+Chebyshev coefficients. Here the domain is the real sphere.
+Fang and Fawzi [3] bound the smallest uniform constant in degree $2n$ by
+$(2n)!(1+(2n)!)^n$. Their bound on $B_4$ is 10 (9 in the arXiv version).
+Saunderson [5] bounds $B_4$ by 8 for quartic forms in four variables,
+where his $B_4$ refers to the top component. Section 5 gives the sharp
+formulas for each $d$. Both $B_{4,2}(d)$ and $B_4(d)$ are strictly below 8
+in every finite dimension and tend to 8.
+
+\head{From projections to positivity}
+Sections 1--5 study individual projections. In Sections 6--9 we ask how
+much several components can grow together when a kernel is inverted.
+Sections 10--12 treat the Laplacian, compare bounds and describe the checks.
+
+\parttitle{01 \quad COMPONENTS}{Harmonic extension and the sharp uniform bound}
+There are two useful ways to reduce the question to one variable.
+First we move inward along a radius. Each harmonic component then
+acquires a different power of the radius, so a coefficient estimate
+separates the components without any loss in the constant.
+
+\begin{theorem}[Harmonic extension]
+Let $f$ be a real form of degree $m\ge2$ with harmonic components
+$f_r=\Pi_r f$, where $0\le r\le m$ and $m-r$ is even. In every dimension
+$d\ge2$,
+\[
+ \norm{f_r}_\infty\le |t_{m,r}|\,\norm f_\infty .
+\]
+For $r\ge1$ and $f\ne0$ the inequality is strict.
+For each admissible $r$, $\sup_{d\ge2}B_{m,r}(d)=|t_{m,r}|$.
+\end{theorem}
+\begin{proof}
+Regard each $f_r$ as a homogeneous harmonic polynomial on $\R^d$.
+Then $H(y)=\sum_r f_r(y)$ is harmonic in the ball and agrees with $f$
+on its boundary. Fix $x\in S^{d-1}$ and put
+\[
+ u(\rho)=H(\rho x)=\sum_r \rho^r f_r(x),\qquad -1\le\rho\le1 .
+\]
+The maximum principle gives $|u|\le\norm f_\infty$. The degree of $u$
+is at most $m$ and its parity agrees with $m$. V.~A. Markov's coefficient
+theorem [9] now gives the bound at $x$.
+
+To see why equality fails, write $m=2n+e$ with $e\in\{0,1\}$.
+Pair opposite extrema $\rho_j=\cos(j\pi/m)$ of $T_m$ and set
+$s_j=\rho_j^2$ for $0\le j\le n$. Interpolation in $s=\rho^2$ gives
+\[
+ u(\rho)=\sum_{i=0}^n u(\rho_i)D_i(\rho),\qquad
+ D_i(\rho)=\frac{\rho^e}{\rho_i^e}\prod_{j\ne i}\frac{\rho^2-s_j}{s_i-s_j},
+ \quad 0^0=1 .
+\]
+For $r=2k+e$, the denominator has sign $(-1)^i$ and the numerator
+coefficient has sign $(-1)^{n-k}$ unless zero, by Vieta's formulas.
+Thus the sum of the absolute weights is exactly $|t_{m,r}|$, since
+$T_m(\rho_i)=(-1)^i$. This also proves the coefficient estimate directly.
+
+The weight at $i=1$ is essential. For $m>2$, $D_1(\rho)$ is proportional to
+\[
+ \frac{\rho(\rho^2-1)T'_m(\rho)}{\rho^2-\cos^2(\pi/m)} .
+\]
+Indeed the derivative vanishes simply at the interior extrema.
+After removing $\rho$ for odd $m$ or $\rho^2$ for even $m$, the remaining
+roots in $s$ are $1$ and $\cos^2(j\pi/m)$ for $2\le j<m/2$.
+They are positive, so every coefficient of this remaining polynomial
+is nonzero. For $m=2$ the pair coalesces at zero and $D_1=1-\rho^2$.
+In all cases $[\rho^r]D_1\ne0$ for every admissible $r\ge1$.
+
+Equality at a maximizer of $|f_r|$ would force $|u(\rho_1)|=\norm f_\infty$
+at an interior point. The strong maximum principle would make $H$
+constant, contradicting $|f_r(x)|=|t_{m,r}|\norm f_\infty>0$.
+The limit in Section 2 proves sharpness.
+\end{proof}
+For $r=0$ and even $m$ the restriction of $|x|^m$ gives equality. Since the leading
+coefficient of $T_m$ is $2^{m-1}>1$, this exception leaves $B_m(d)<M_m$.
+
+\continuepage{A one-variable functional at fixed dimension}
+The second reduction keeps track of $d$. Instead of moving inward,
+we average over latitudes about a chosen pole. This gives an explicit
+formula for the projection and, in particular, for its value on $T_m$.
+
+Rotate an evaluation point to $e_1$ and average over its full stabilizer,
+including reflections. This preserves the projected value there and cannot
+increase the norm. For $m=2n+e$, $e\in\{0,1\}$, the remaining restrictions
+are exactly $P(t)=t^e q(t^2)$ with $t=x_1$, $\deg q\le n$. Indeed, each lower
+term can be homogenized with powers of $|x|^2$. Put $s=t^2$, $a=e+1/2$,
+$b=(d-1)/2$ and $r=2k+e$. Write $(z)_k$ for a rising product.
+
+\begin{proposition}[Zonal projection]
+For $w(s)=s^{a-1}(1-s)^{b-1}$ the monic orthogonal polynomial is
+\[
+ R_k(s)=\frac{(-1)^k}{w(s)(a+b+k-1)_k}
+      \frac{\dd^k}{\dd s^k}\{s^{a+k-1}(1-s)^{b+k-1}\}.
+\]
+The value at the pole is $\mu_k\,\E[q^{(k)}(S)]/k!$, where
+$\mu_k=R_k(1)$ and $S\sim{\rm Beta}(a+k,b+k)$.
+\end{proposition}
+\begin{proof}
+Leibniz's rule gives leading coefficient one and
+$R_k(1)=\mu_k=(b)_k/(a+b+k-1)_k$. At either end, all derivatives inside
+the braces of order below $k$ vanish. Integrating by parts in the scalar
+products with $q$ and $R_k$ gives
+\[
+ L_r(P):=(\Pi_rP)(e_1)=\mu_k\,\E\frac{q^{(k)}(S)}{k!},
+ \qquad S\sim{\rm Beta}(a+k,b+k).
+\]
+The stabilizer-invariant harmonic of degree $r$ is spanned by $t^eR_k(s)$
+by orthogonality to lower degrees. The same argument works for $d=2$.
+\end{proof}
+
+\head{Evaluating the Chebyshev polynomial}
+For $m>0$ the recurrence $T_j=2tT_{j-1}-T_{j-2}$ gives
+\[
+ \frac{T_m(t)}{t^e}=2^e\sum_{i=0}^n
+ \frac{(-1)^{n-i}m\,4^i(n+i+e-1)!}{2(n-i)!(2i+e)!}\,s^i .
+\]
+After differentiation, the beta moments cancel the lower parameter $a+k$.
+The residual sum divided by $t_{m,r}$ is
+$\sum_{j=0}^{n-k}(-1)^j\binom{n-k}{j}(n+e+k)_j/(a+b+2k)_j$.
+The identity $\sum(-1)^j\binom hj(B)_j/(C)_j=(C-B)_h/(C)_h$
+follows by averaging $(1-s)^h$ for a beta law when $0<B<C$, then clearing
+denominators to extend polynomially. Thus
+\[
+ L_r(T_m)=\mu_k t_{m,r}\prod_{i=1}^{n-k}
+     \frac{d-2i}{d+2e+4k+2i-2}. \tag{1}
+\]
+All factors in the product have absolute value below one. For $k>0$ also
+$\mu_k<1$. Hence $|L_r(T_m)|<M_m$ for $m\ge2$.
+
+\head{Discrete cosine transform of type I}
+To compare $T_m$ with an arbitrary competitor, we measure the deficit
+of that competitor at each extremum of $T_m$.
+Take $t_i=\cos(i\pi/m)$, $0\le i\le m$. Write $\E_*$ for the sum with half
+weight at both ends divided by $m$. The mean of $\cos(hi\pi/m)$ is one for
+$2m\mid h$ and zero otherwise, by pairing for odd $h$ and geometric summation
+for even $h$. If $\norm P_\infty\le1$ and $P=\sum a_jT_j$, change the overall
+sign to have $a_m\ge0$. Then $g_i=1-(-1)^iP(t_i)\ge0$, $\E_*g=1-a_m$.
+Orthogonality gives $a_j=-2\E_*[g_i(-1)^iT_j(t_i)]$ for $0<j<m$ and
+$a_0=-\E_*[g_i(-1)^i]$. Thus $|a_j|\le2(1-a_m)$ and $|a_0|\le1-a_m$.
+
+\parttitle{02 \quad SHARPNESS}{The limit and the first switching dimension}
+The uniform bound also follows from a discrete argument. Its advantage is
+that it keeps the actual value on $T_m$ when that value is large.
+\begin{proposition}[Discrete bound]
+For each $r$, $B_{m,r}(d)\le\max\{|L_r(T_m)|,2M_m/3\}<M_m$.
+\end{proposition}
+\begin{proof}
+Let $A_m$ be the sum of $2M_j$ for $0<j<m$ of the same parity, adding 1 for even $m$.
+The alternating coefficients in the recurrence add in absolute value at
+positive powers. Shifting a maximizing coefficient up by one power twice
+gives $M_{j+2}\ge4M_j$ for $j\ge1$. Now $A_2=1$, $A_3=2$ and
+$A_{m+2}=A_m+2M_m\le8M_m/3\le2M_{m+2}/3$. Equation (1) gives $|L_r(T_j)|\le M_j$ for each lower degree $j$
+(with zero for $j<r$). The cosine estimates therefore bound $|L_r(P)|$
+by $a_m|L_r(T_m)|+(1-a_m)A_m$. Hence
+\[
+ B_{m,r}(d)\le\max\{|L_r(T_m)|,\,2M_m/3\}<M_m .
+\qedhere
+\]
+\end{proof} For even $m$, the estimate on $a_0$ is sharp, as $(1-\lambda)+\lambda T_m$, $0\le\lambda\le1$,
+shows. Equality requires all nonzero deficits on a single index parity.
+
+\head{Limits of individual components}
+Use only $0\le i\le n$ and put $s_i=t_i^2$. Define
+\[
+ C_i(s)=\frac{1}{t_i^e}\prod_{j\ne i}\frac{s-s_j}{s_i-s_j},
+ \qquad q(s)=\sum_i P(t_i) C_i(s),
+\]
+where $t_i^0=1$ even at zero. The coefficients $[s^k](-1)^i C_i$
+all have sign $(-1)^{n-k}$ or vanish. Consequently the coefficient norm
+is exactly $|t_{m,r}|$, attained by $T_m$. This is the parity-matched
+case of V.~A. Markov's theorem [9]. As $d\to\infty$, $\mu_k\to1$
+and $S\to0$ in probability. Thus $L_r(P)\to q^{(k)}(0)/k!=[t^r]P$.
+Convergence on a fixed basis implies norm convergence and proves the limit on page 1.
+
+\begin{theorem}[Sign criterion and first switch]
+Write $W_i=L_r(t^e C_i(t^2))$. Equality $B_{m,r}=|L_r(T_m)|$ holds exactly
+when the signed weights $(-1)^i W_i$ have no opposite signs.
+For $m\ge3$ and $r=m-2$ this holds exactly for $d\ge6+4/(m-2)$.
+Write $d_0(m,r)$ for the first dimension from which equality persists.
+\end{theorem}
+\begin{proof}
+Sufficiency follows by interpolation. For necessity, extend the functional with the same
+norm to continuous functions on $[0,1]$ in the variable $t$. An integrating
+measure of minimum variation attaining equality at $T_m$ must be supported
+on its extrema, with the required signs up to global reversal. Interpolation
+makes the weights unique. They cannot all vanish since $\Pi_r$ fixes its range.
+
+\head{Second component, both parities}
+For $m\ge3$, $k=n-1$, the sum of the $s_i$ is $(m+2)/4$ by the cosine sum.
+Up to positive factors the signed weights equal
+\[
+ s_i-\frac{m+2}{4}+\frac{n(m-1+e)}{d+2m-4}.
+\]
+Their sum before removing the factors has the sign of $-(d-2)$ by (1).
+At $d=2$ it is zero, forcing mixed signs. Otherwise the largest displayed
+value, at $s_i=1$, must be nonpositive. Multiplying it by $4(d+2m-4)$ gives
+$4-(m-2)(d-6)$. Therefore
+\[
+ \boxed{\displaystyle d_0(m,m-2)=\lceil 6+4/(m-2)\rceil.}
+\qedhere
+\]
+\end{proof}
+Zero weights are allowed. In particular $m=6,d=7$ is an equality case.
+
+
+\parttitle{03 \quad THIRD COMPONENT}{A discrete sign test for even degrees}
+At the next depth the weights become quadratic in the node.
+Their minimum on the discrete set can differ from the minimum on the
+whole interval, as the first column illustrates.
+\begin{theorem}[Third component]
+For $m=2n$, $n\ge3$, the exact values for $r=2n-4$ are
+\begin{center}
+\begin{tabular}{@{}c*{9}{r}@{}}\toprule
+$n$&3&4&5&6&7&8&9&10&$\ge11$\\
+$d_0$&19&15&13&13&12&12&12&12&11\\
+$D_{d_0}(n)$&$-2565$&1305&603&9117&5088&14824&28800&47688&$>0$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Put $a_0=d+4n-8$, $b_0=a_0+2$ and $E=(n+1)/2$. The first two elementary
+symmetric sums of the nodes are $E$ and $(2n^2+n-2)/16$, by summing
+$s_i=(1+\cos(i\pi/n))/2$ and $s_i^2$. Put $g(s)=s^2-Es+(2n^2+n-2)/16$.
+Omitting a node $s$ gives second sum $g(s)$. Substituting the first three
+coefficients of the remaining monic product into the projection gives the
+signed weights up to positive factors as
+\[
+ \Phi(s)=g(s)+\frac{(n-1)(2n-3)(s-E)}{a_0}
+     +\frac{n(n-1)(2n-3)(2n-1)}{2a_0 b_0}=s^2+B s+C.
+\]
+\head{Exclusion}
+Set $N=a_0 b_0\Phi$. The sum of the signed weights has the sign of
+$(d-2)(d-4)$ by (1), whereas
+\[
+ 16N(1)=(2n-3)(d-4)\{(d-10)(n-2)-8\}.
+\]
+For $2\le d\le10$ the signs conflict whenever the sum is nonzero.
+A zero sum forces mixed signs too. This argument includes every small dimension.
+
+\head{Persistence}
+The leading coefficient of $N$ in $d$ is $g(s)>0$ at every node.
+At $d=11$ its derivative is
+$(8n+8)g(s)+(2n-3)(n-1)(s-E)$.
+For $n\ge4$ this decreases on $[0,1]$ since twice its slope at $s=1$
+is $-(4u^2+26u+10)$ for $u=n-4$, and its slope increases in $s$.
+Its value at 1 is $(2n-3)(n-3)/2$. For $n=3$ the derivative is
+$2(s-1)(16s-13)$, nonnegative on the four nodes. Thus for $d\ge11$
+every passing node continues to pass.
+
+\head{Upper row and its predecessor}
+Let $D_d(n)=16a_0^2b_0(C-B^2/4)$. For $n=11+j$,
+$D_{11}(n)=52j^3+1229j^2+7769j+5467$. The finite values above come by
+substitution. In particular $D_{12}(10)=10232640-27251136+18523648-1457464$.
+For $n=3,d=19$ the values at $0,1/4,3/4,1$ are
+$1369/1840,171/460,1/460,9/1840$. At $d=18$ the third is $-1/176$.
+
+At the preceding dimension for $n=5,7,8,9$, $N(1)<0$. For $n=4,6,10$
+the preceding $\Phi$ is $(s-1)(s-\eta)$, with $\eta=9/11,25/28,81/86$
+respectively. In each case $s_1>\eta$ by comparing $(2\eta-1)^2$
+with $1/2,3/4,(5+\sqrt5)/8$ respectively. Thus $s_1$ fails.
+This proves the table, including the case where the continuous minimum is negative.
+\end{proof}
+
+\parttitle{04 \quad ODD DEGREES}{An exact cubic norm and a quintic test}
+Theorem 1 applies to every odd component. Direct estimates for the
+extreme indices explain how the beta average produces strictness.
+They also suggest the point evaluation that solves the cubic problem.
+For $m=2n+1\ge3$ the top index already follows from $\mu_n<1$.
+
+\head{Linear component}
+The square of the smallest positive extremum location is
+$s_n=\sin^2(\pi/(2m))$. For $0<s<s_n$, each factor $s_j-s$ is less
+than $s_j$. Therefore $|q(s)|\le\sum|C_i(s)|<\sum|C_i(0)|=m$.
+For $s\ge s_n$, the decrease of $\sin u/u$ on $(0,\pi/6]$ gives
+$\sqrt{s}\ge3/(2m)$ and $|q(s)|\le2m/3$. Take the beta average.
+Strictness for the norm follows by compactness of the finite-dimensional unit ball.
+
+\head{Next to the top}
+After removing the sign and a positive factor, the normalized
+$(n-1)$st derivative of $C_i$ is $ns-(2n+3)/4+s_i$. At $s=0$ these are
+negative. At $s=1$ they are nonnegative, including $n=1$ where the least
+$s_i$ is $1/4$. The sum of absolute normalized derivatives is convex.
+Its endpoint values are the absolute derivatives of $q_T$ divided by
+$(n-1)!$, namely $(2n+1)2^{2n-2}$ and $(2n-1)2^{2n-2}$.
+The evaluation at $\E S\in(0,1)$ is strictly below the former even
+when $\mu_0=1$. The affine derivatives commute with averaging.
+
+For the remaining component at degree seven the bound is
+$\max\{|L_3(T_7)|,2(4+20)\}<56$ by Section 1. Thus every component
+at degrees three, five and seven has its coefficient as dimension supremum.
+
+\begin{theorem}[Cubic switch]
+The square of $B_{3,1}(d)$ is $(d+2)/3$ up to $d=10$ and
+$9(d-2)^2/(d+2)^2$ thereafter.
+\end{theorem}
+\begin{proof}
+For $P(t)=at+bt^3$, let $t_0^2=3/(d+2)$, $t_0>0$, $u=1/t_0$.
+Then $L_1(P)=P(t_0)/t_0$. Equality at the upper bound $u$ requires,
+up to sign, $P(t_0)=1$, $P'(t_0)=0$. The unique solution is
+$P(t)=ut(3-u^2t^2)/2$. The identity
+$4(1-P^2)=(1-u^2t^2)^2(4-u^2t^2)$ makes it feasible exactly for $d\le10$.
+For larger $d$ use Section 2. The two expressions meet tangentially because
+$(d+2)^3-27(d-2)^2=(d-1)(d-10)^2$.
+\end{proof}
+\head{Failure of the Chebyshev value below the switch}
+Let $\widehat P(t)=t\widehat q(t^2)$, where
+\[
+ \widehat q(s)=\frac{100000}{100003}
+ \left(-\frac{398}{25}s^2+\frac{997}{50}s-\frac{999}{200}\right),\qquad
+ L_3(\widehat P)=\frac{2000(d-1)(997d-1978)}{100003(d+2)(d+6)} .
+\]
+For $100003(1\pm\widehat P)$ both endpoint values are positive. Euclidean
+Sturm division gives equal variation counts at $-1,1$ for each polynomial
+(3 for plus and 2 for minus). Hence $\norm{\widehat P}_\infty<1$.
+The excess over $|L_3(T_5)|$ is positive exactly for $303d<2206$.
+At $d=7$ the comparison is $6668000/1300039>200/39$.
+
+\parttitle{05 \quad LOW EVEN DEGREES}{Quartic and sextic norms}
+For quartics the second component is a derivative of a quadratic.
+A secant through two suitable points computes that derivative exactly.
+\begin{theorem}[Quartic norms]
+For every $d\ge2$ we have
+\[
+ \boxed{B_4(d)=B_{4,4}(d)=\frac{8(d^2-1)}{(d+2)(d+4)}}\qquad
+ B_{4,2}(d)=
+ \begin{cases}(d-1)(d+4)/(3d)&2\le d\le7,\\
+ 8(d-1)(d-2)/(d(d+4))&d\ge8.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For the top component use (1) and the leading coefficient bound.
+For the second use $Q(u)=q((1+u)/2)$ and
+$L_2=2(d-1)Q'(u_0)/d$ with $u_0=(2-d)/(d+4)$.
+For $d\le7$ put $\alpha=1+2u_0=(8-d)/(d+4)\in[1/11,1]$.
+Then $Q'(u_0)=(Q(\alpha)-Q(-1))/(1+\alpha)$, with equality in the
+bound for $Q=1-2(u-\alpha)^2/(1+\alpha)^2$. For $d\ge8$ use Section 2.
+Direct comparison gives $1=B_{4,0}\le B_{4,2}\le B_{4,4}$.
+\end{proof}
+\head{Even components}
+Apply the higher Markov inequality [7] to $Q$ to obtain
+$\norm{q^{(k)}}_\infty/k!\le2^kT_n^{(k)}(1)/k!=|t_{2n,2k}|$
+since $T_n(2t^2-1)=T_{2n}(t)$. Hence $B_{2n,2k}\le\mu_k |t_{2n,2k}|$.
+This refinement uses a derivative inequality independently of the proof of
+the uniform constant. \begin{corollary}[Sextic norm]
+For $d\ge7$ we have
+\[
+ B_6(d)=B_{6,4}(d)=\frac{48(d-2)(d^2-1)}{(d+2)(d+4)(d+8)} .
+\]
+\end{corollary}
+\begin{proof}
+Section 2 gives the fourth component. For the sixth, (1) and leading
+coefficient interpolation reduce comparison to $d^2+2d-48\ge0$. For the
+second component, the sums of absolute interpolation weights for $d=7,\ldots,13$
+are
+\[
+ 320/77,\quad14/3,\quad1792/351,\quad192/35,\quad64/11,\quad55/9,\quad1408/221,
+\]
+all below the fourth component. For $d\ge14$, the derivative bound
+$18(d-1)/d$ suffices since $5d^3-50d^2-184d-192$ at $d=14+x$
+is $5x^3+160x^2+1356x+1152$. The constant component has norm one.
+The increasing absolute value of $L_4(T_6)$ exceeds 32 from $d=38$
+onward. Likewise $|L_2(T_4)|$ first exceeds 7 at $d=52$. These comparisons
+follow by factoring the positive ratios into increasing linear fractions
+and testing consecutive dimensions.
+\end{proof}
+
+\head{Further exact switches}
+Here are the first dimensions for $r=2,4,\ldots,m$ in order.
+\begin{center}
+\begin{tabular}{@{}c l@{\qquad} c l@{}}\toprule
+$m$&$d_0(m,r)$&$m$&$d_0(m,r)$\\\midrule
+4&8, 2&10&54, 24, 13, 7, 2\\
+6&19, 7, 2&12&78, 36, 21, 13, 7, 2\\
+8&34, 15, 7, 2&&\\\bottomrule
+\end{tabular}
+\end{center}
+With $\eta_i=1$ at $0,n$ and 2 elsewhere the weights are
+$W_i=\eta_i\sum_{j=k}^n\eta_j\cos(ij\pi/n)L_{2k}(T_{2j})/(2n)$.
+The verifier checks mixed signs below each switch. Multiplying
+$(-1)^{i+n-k}W_i/\mu_k$ by $\prod_{h=0}^{n-k-1}(d+4k+2h)$ gives degree
+at most $n-k$. All forward differences through that order at the switch are
+nonnegative in the appropriate quadratic field. Newton interpolation proves
+persistence for every larger integer dimension.
+
+
+\parttitle{06 \quad INVERSION}{Four regions for the quadratic dual norm}
+The preceding norms treat one component at a time. A kernel rescales
+all of them at once. To decide whether its inverse preserves positivity,
+we can test a single functional on the same interval as before.
+
+For a real polynomial $\phi$ of degree at most $\ell$, normalize
+$\T f(x)=\int\phi(x\cdot y)^2 f(y)\,\dd\sigma(y)$ by $\T1=1$.
+Assume invertibility on $V_{2n}$. By stabilizer averaging the inverse norm
+equals the norm of $L(q)=(\T^{-1}q)(e_1)$ on degree-$n$ polynomials in $s$.
+Writing $g=(1+\epsilon)/2+(1-\epsilon)q/2$ shows that
+\[
+ \T^{-1}g\ge0\text{ for every }\epsilon\le g\le1
+ \quad\Longleftrightarrow\quad \norm L\le R=\frac{1+\epsilon}{1-\epsilon},
+ \qquad 0<\epsilon<1.
+\]
+Indeed either sign of $q$ is allowed. The operator acts by scalars
+$\lambda_j=\E_\phi Z_j(t)$, with $Z_j$ the zonal harmonic normalized at 1
+and the expectation taken under the squared kernel. To see this, average a
+harmonic about $x$ first. The average is $f(x)Z_j(x\cdot y)$ by uniqueness.
+
+\head{Sums of squares}
+Write $r^*(g)$ for the least nonnegative integer $r$ such that $|x|^{2r}g$
+is a sum of squares. Invertibility requires $\ell\ge n$ by orthogonality.
+If the inverse is nonnegative, integrate squares with that weight.
+The mixed term of the even and odd parts of $\phi$ vanishes under $y\mapsto-y$.
+Homogenize the two parts separately to degrees $\ell$ and $\ell-1$ of matching
+parity. Multiply the latter square by $\sum x_i^2$. The integral gives a
+positive semidefinite Gram matrix and agrees with $g$ on the sphere.
+Thus $r^*(g)\le\ell-n$.
+
+\head{Quartics}
+Write $r=\lambda_2$, $z=\lambda_4$ and $\mu_2=(d^2-1)/((d+2)(d+4))$.
+Expanding in the two monic harmonics gives $L(1)=1$ and
+\[
+ u=L(s)=\frac1d+\frac{d-1}{dr},\qquad
+ v=L(s^2)=\frac{\mu_2}{z}+\frac{6u}{d+4}-\frac3{(d+2)(d+4)} .
+\]
+These two moments and $L(1)$ determine the functional. A signed measure
+gives an upper bound by its total variation. A polynomial taking the
+sign of each mass proves that this bound is sharp.
+\begin{theorem}[Quadratic dual norm]
+For $u\ge1$ let $P=8s^2-8s+1$ and let $\delta_x$ be unit mass at $x$.
+Put $H=(1-3u+2v)\delta_0+4(u-v)\delta_{1/2}+(2v-u)\delta_1$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}\toprule
+Condition&$\norm L$&Representing measure&Extremizer\\\midrule
+$2v\ge3u-1$&$1+8(v-u)$&$H$&$P$\\[2pt]
+$u\le v\le(3u-1)/2,\ u>1$&$1+\frac{2(u-1)^2}{2u-1-v}$&
+$h\delta_\alpha+(1-h)\delta_1$&$2(\frac{s-\alpha}{1-\alpha})^2-1$\\[3pt]
+$u/2\le v\le u$&$2u^2/v-1$&$(1-u/\beta)\delta_0+(u/\beta)\delta_\beta$&
+$1-2(\frac{s-\beta}{\beta})^2$\\[2pt]
+$v\le u/2$&$8(u-v)-1$&$H$&$-P$\\\bottomrule
+\end{tabular}
+\end{center}
+Here $\alpha=(v-u)/(u-1)\in[0,1/2]$, $h=(1-u)/(1-\alpha)$ in row two
+and $\beta=v/u\in[1/2,1]$ in row three. The table gives the exact norm.
+\end{theorem}
+\begin{proof}
+Each measure has moments $(1,u,v)$.
+The displayed polynomial has norm one and the signs of all nonzero masses.
+Hence total variation gives equality. At $(1,1)$ the value is one.
+\end{proof}
+
+In $d=3$ take $\phi$ proportional to $8t^6-9/8$.
+This gives $r=64768/105335$ and $z=1844224/3939529$ in row two. The norm is
+$4812689057305/1848816695616$, strictly above $1+8(v-u)=14218055/5467836$.
+
+\parttitle{07 \quad OPTIMAL KERNEL DEGREE}{A limiting extrapolation problem}
+Let $\ell_{\joint}(d;2n,\epsilon)$ be the least degree passing the inverse
+test of Section 6. This is finite since increasing powers $t^{2\ell}$
+concentrate at $\pm1$, so all finitely many even eigenvalues tend to one.
+The key quantity is the farthest latitude where a kernel of degree
+proportional to $d$ can concentrate. Once that latitude is known, inversion
+amounts in the limit to extrapolating a polynomial beyond an interval.
+\begin{theorem}[Limiting kernel degree]
+For fixed $n\ge1$ and $0<\epsilon<1$,
+\[
+ \boxed{\displaystyle\lim_{d\to\infty}\frac{\ell_{\joint}(d;2n,\epsilon)}d
+ =\frac1{\rho^{1/n}-1},\qquad
+ \rho=\frac{1+\sqrt\epsilon}{1-\sqrt\epsilon}.}
+\]
+
+\end{theorem}
+\begin{proof}
+\textit{Concentration bound.}
+In the orthonormal basis for the spherical marginal of $t$, multiplication
+by $t$ is tridiagonal, with zero diagonal by parity. The squared entry
+between $j-1$ and $j$ is
+\[
+ h_j=\frac{j(j+d-3)}{(2j+d-2)(2j+d-4)}
+     =\frac14\left(1-\frac{(d-2)(d-4)}{(2j+d-2)(2j+d-4)}\right).
+\]
+Indeed the monic $j$th polynomial has next coefficient
+$-j(j-1)/(2(2j+d-4))$ by the zonal equation
+$(1-t^2)P''-(d-1)tP'+j(j+d-2)P=0$. Subtract consecutive coefficients
+in the monic recurrence, using $h_1=1/d$ separately. For $d\ge4$ the entries
+increase weakly. Write $J$ for the matrix, $w$ for the unit vector of
+coefficients of $\phi$. For $\ell\le cd$, $c>0$, each fixed positive integer
+$p$ gives, by bounding the two shifts at each step,
+\[
+ \E_\phi t^{2p}=\norm{J^pw}_2^2\le (4h_{\ell+p})^p\le S^p+o(1),
+ \qquad S=1-(2c+1)^{-2}.
+\]
+Every weak subsequential limit of the law of $t^2$ is supported in $[0,S]$.
+Its mass above $S+\eta$ is bounded by $(S/(S+\eta))^p$ for every $p$.
+
+\head{Lower bound without an eigenvalue sign assumption}
+Conditional on $t=x\cdot y$, write $y=tx+\sqrt{1-t^2}\,\omega$ for $\omega$
+uniform on the unit sphere of $x^\perp$. Since $\E\omega_1^2\le1/(d-1)$,
+$\E|y_1^2-t^2x_1^2|\le2/\sqrt{d-1}$. For fixed $q$ we obtain
+$\T q(x)=\E_\phi q(t^2x_1^2)+o(1)$ uniformly. Along a convergent subsequence
+the finitely many coefficients converge. Taking $q(s)=T_n(2s/S-1)$ therefore
+gives $\norm{\T q}_\infty\le1+o(1)$ and $\norm L\ge T_n(2/S-1)-o(1)$.
+
+\head{Attainment in the limit}
+At $\ell=\lfloor cd\rfloor$ put normalized entries proportional to
+$\sin(\pi j/(h+1))$, $1\le j\le h=\lfloor\sqrt d\rfloor$, in the last $h$
+positions. The adjacent entries of $J$ approach $\sqrt S/2$ uniformly there.
+For the constant block the eigenvalue is $\sqrt S\cos(\pi/(h+1))$ and
+both boundary errors are $O(h^{-3/2})$. Thus $\norm{(J-\sqrt S)w}_2\to0$
+and $t^2\to S$ in probability. On $1,s,\ldots,s^n$ the matrix tends to
+$\operatorname{diag}(1,S,\ldots,S^n)$. Each even harmonic occurs in this
+zonal space, so invertibility follows for large $d$. Inversion is continuous
+and $L(q)\to q(1/S)$ in norm. Alternating interpolation at the extrema
+gives norm $T_n(2/S-1)$ for this extrapolation. Setting $2c+1=\coth\theta$
+gives $T_n(2/S-1)=\cosh(2n\theta)$. Solving for equality with $R$ and
+bracketing by fixed $c$ on either side proves the limit.
+\end{proof}
+
+\parttitle{08 \quad FINITE CERTIFICATES}{Two quartic degree tests at ratio one half}
+We compare two ways of certifying positivity at $\epsilon=1/2$.
+The joint test uses the exact norm. The separate test bounds the
+two nonconstant components individually. Set $b=(8d+4)/(d+4)$. The separate estimate is
+$b(1/r+1/z-2)\le2$ with $r,z>0$. Denote its minimum degree by
+$\ell_{\tight}$. This is sufficient since $B_{4,2},B_{4,4}\le b$, $\T$ is a
+contraction and $\T^{-1}-I$ is diagonal on the components. \begin{proposition}[Two degree tests]
+The limiting
+slope of the separate test is $(\sqrt5+\sqrt2-1)/2$ compared with $1/\sqrt2$ for the joint test.
+The slopes are $1.325140769\ldots$ and $0.707106781\ldots$, respectively.
+The table gives the exact minimum degrees at the indicated dimensions.
+\end{proposition}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+$d$&$\ell_\tight$&$\ell_\joint$&$\beta$&$\nu$&$w$&$2^{20}b_0$&$N$&$G$\\\midrule
+3&7&4&1281/1000&11989/16384&1/8&325763&2295421&7144\\
+8&16&9&1149/1000&3225/4096&1/2&181505&2849779&5334\\
+24&41&23&138/125&3333/4096&2/3&107063&2951879&4311\\
+64&100&55&136/125&6745/8192&17/24&92549&2969233&257\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Section 7 gives $r\le S+o(1)$ and $z\le S^2+o(1)$ with equality in the
+limit for the sine construction. The separate test switches where
+$S^{-1}+S^{-2}=9/4$. For the finite cases we must exhibit a kernel and
+exclude every lower degree.
+
+The rational vectors in the four accompanying files give $\phi$ in monic
+zonal polynomials with degrees $\mathrm{par}+2i$, where $\mathrm{par}\in\{0,1\}$. Evaluate $r,z$ by spherical
+integration with weight $\phi^2/\E\phi^2$. All separate witnesses pass, and
+the joint witnesses lie in the first region, with $N=\lfloor10^6\norm L\rfloor$.
+
+\head{Separate exclusion}
+For positive $r,z$, Cauchy's inequality gives
+$(r+\beta^2z)(1/r+1/z)\ge(1+\beta)^2$. Put
+$M=(1+\beta)^2/(2+2/b)$. Positive definiteness of $M-Z_2-\beta^2 Z_4$
+as a multiplication form below the listed degree proves exclusion.
+
+\head{Joint exclusion}
+Here $d\ge3$. Testing $2s-1$ gives $|2u-1|\le3$. A negative $r$ exceeds $-1/(d-1)$ strictly since the kernel
+has a density. Then $u<2-d$ and $|2u-1|>3$. Positive $r$ requires
+$r\ge l=(d-1)/(2d-1)$ by the same test. Put $A=B_{4,4}$,
+$H=8(d-1)(d-2)/(d(d+4))$, $K=2+A-H$. For $P$ of Section 6,
+\[
+ L(P)=1-A+H+A/z-H/r .
+\]
+A negative $z$ exceeds the minimum $-6/((d-1)(d+4))$ of $Z_4$, whence
+$L(P)<1-A-{A(d-1)(d+4)/6}<-3$. Zero eigenvalues are excluded.
+Thus $z\ge F(r)=Ar/(Kr+H)$ is necessary. Both $K,H>0$, so $F$ is concave.
+Below the joint degree the forms $\nu-Z_2$ and $b_0+wZ_2-Z_4$ are positive
+definite, yielding $r<\nu$, $z<b_0+wr$. The final column is
+$G=\lfloor10^6\min_{x=l,\nu}(F(x)-b_0-wx)\rfloor$. Its positivity excludes
+the entire interval, including mixtures of the two parities.
+
+\head{Exact tests}
+In parity $p$ the matrix for a form $f$ is
+$\E[t^{2(p+i+j)}f(t)]$ with $m_0=1$ and $m_{i+1}/m_i=(2i+1)/(2i+d)$
+for $m_i=\E t^{2i}$. The verifier checks every pivot by rational elimination.
+There are $15,34,87,210$ pivots across the three forms for $d=3,8,24,64$, respectively.
+\end{proof}
+
+\parttitle{09 \quad MULTIPLIERS}{Monomial kernels and the extent of the guarantee}
+For a fixed monomial kernel the smallest inverse value over
+$\epsilon\le g\le1$ is $(1+\epsilon)/2-(1-\epsilon)\norm L/2$ by Section 6.
+For monomial kernels and every even degree, Schubr [8, Lemma 3.2, p.~7]
+gives this minimum. The quartic case is the formula below.
+\begin{proposition}[Monomial kernels]
+For $\ell\ge2$ the quartic norm is
+$1+2(d-1)(d+2\ell-1)/(\ell(\ell-1))$.
+\end{proposition}
+\begin{proof}
+With $\phi$ proportional to $t^\ell$, $\ell\ge2$, the sphere moments give
+\[
+ r=\frac{2\ell}{2\ell+d},\quad
+ z=\frac{4\ell(\ell-1)}{(2\ell+d)(2\ell+d+2)},\quad
+ 1-3u+2v=\frac{(d-1)(d+\ell)}{2\ell(\ell-1)}>0 .
+\]
+Thus the first row applies and
+the stated formula follows. Equating the norm to
+$(1+\epsilon)/(1-\epsilon)$ gives the exact inverse-positivity thresholds
+for $\ell=3,4$ in that order,
+\[
+ \epsilon_1=\frac{(d-1)(d+5)}{d^2+4d+1},\qquad
+ \epsilon_2=\frac{(d-1)(d+7)}{(d+1)(d+5)} .
+\qedhere
+\]
+\end{proof}
+These two joint thresholds therefore follow directly from [8].
+The difference between the two tests is already visible for a fixed kernel.
+In the first region of Section 6 the same polynomial attains the inverse
+norm for every $d$ and $\ell$. The separate test discards the relation
+between its two nonconstant components. For the separate comparison use $U=b(1/r+1/z-2)$ and solve $U=(1+\epsilon)/(1-\epsilon)-1$.
+This gives the sufficient ratio $\epsilon=U/(2+U)$. Its
+numerator after clearing common factors is $A_\ell=(2d+1)(d^2+6\ell d+8\ell)$
+and its denominator is $A_\ell+2\ell(\ell-1)(d+4)$.
+
+\head{Reading the thresholds}
+Fix a dimension and a kernel degree. Each entry is the smallest ratio
+accepted by that column's test. A smaller entry therefore means that
+more forms are covered.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+&\multicolumn{2}{c}{$\ell=3$}&\multicolumn{2}{c}{$\ell=4$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$d$&Joint&Separate&Joint&Separate\\\midrule
+3&8/11&29/33&5/8&113/137\\
+4&9/11&21/23&11/15&27/31\\
+8&91/97&493/511&35/39&17/18\\
+24&667/673&301/303&713/725&259/262\\
+64&1449/1451&28337/28371&1491/1495&7611/7628\\\bottomrule
+\end{tabular}
+\end{center}
+\continuepage{From a kernel certificate to a convex quartic}
+The two columns in each pair answer different questions. The joint
+column tests the inverse itself. The separate column bounds the effect
+of each harmonic before adding the two bounds. For example, in dimension
+three at $\ell=3$ the joint test accepts every ratio from $8/11$ upward,
+while the separate bound requires at least $29/33$.
+Neither column measures the least multiplier of an individual form.
+
+\head{The multiplier question}
+For $\epsilon\ge1/2$ the joint certificates in Section 8 give
+$r^*\le2,7,21,53$ in dimensions $3,8,24,64$. In dimension three the
+classical theorem on ternary quartics already gives $r^*=0$ [6].
+For binary forms this follows as well by restricting a ternary representation.
+At fixed $r$ in $d\ge4$, absence of uniform denominators [2] gives a
+nonnegative quartic that still fails the sum-of-squares test after multiplication
+by $|x|^{2r}$. The cone of sums of squares is closed. For example,
+integration controls the trace of positive Gram matrices in an orthonormal
+basis, giving subsequential compactness at bounded norm.
+A sufficiently small positive multiple of $|x|^4$ can therefore be added
+to the original quartic while preserving failure. This gives a strictly
+positive lower bound on the universal ratio threshold for that $d,r$.
+
+\head{What the kernel guarantees}
+Section 7 optimizes a single squared zonal kernel subject to a uniform
+inverse-positivity condition over the ratio class. It gives an upper bound
+on the multiplier exponent for each form. A sum-of-squares representation
+can exist without such a kernel certificate. The exact worst-case exponent
+and the sharp universal sum-of-squares ratio for $d\ge4$ remain open.
+
+
+\head{Centering a convex example}
+The ratio $1/2$ has a second meaning for quartics. It forces convexity
+and still allows the extremal oscillation from Section 5 after centering.
+To make the homogenization explicit, write
+\[
+ T_4^{\rm hom}(x)=8x_1^4-8x_1^2|x|^2+|x|^4 .
+\]
+Put $f=(3|x|^4-T_4^{\rm hom}(x))/4$.
+On the sphere $1-f=2(x_1^2-1/2)^2$, so its range is $[1/2,1]$.
+Expanding gives $\Delta f(e_1)=6d$ and
+\[
+ v^\top\nabla^2 f(x)v=6(x\cdot v)^2+6\sum_{j=2}^d(x_1v_j+x_jv_1)^2
+ +2\sum_{2\le j<k\le d}(x_jv_k-x_kv_j)^2.
+\]
+Thus $4f$ is convex and its centered deviation is $-T_4$, attaining the
+fourth-component bound. \begin{corollary}[Blekherman, degree four]
+Every quartic between $1/2$ and 1 on the
+sphere is convex.
+\end{corollary}
+This is the quartic case of a theorem of Blekherman,
+quoted as [5, Theorem 2.1] (scaled by $3/4$). Here is a short proof.
+\begin{proof}
+For such a quartic $g$ and unit $x,w$, expansion gives
+\[
+ \partial_w^2 g(x)=g(x+w)+g(x-w)-2g(x)-2g(w)
+ \ge \tfrac12(|x+w|^4+|x-w|^4)-4=4(x\cdot w)^2 .
+\]
+Homogeneity extends this inequality to arbitrary $x,w$.
+\end{proof}
+The example gives a Laplacian of $6d$. Can convexity allow more?
+
+\parttitle{10 \quad LAPLACIANS}{An exact optimization for convex quartics}
+The answer is yes. Averaging about a maximizer reduces the problem to
+three coefficients. At the optimum one convexity constraint is tight,
+leaving a single ratio to be chosen.
+
+Let $C(d)$ be the maximum of
+$\norm{\Delta f}_\infty/\norm f_\infty$ over nonzero convex quartics. Put $D=d-1$.
+\begin{theorem}[Convex Laplacian constant]
+There is exactly one root $x$ in $(1,3)$ of $2x^3+{(D-6)x^2}-D=0$, and
+\[
+ \boxed{C(d)=\frac32\left[-x^2+(6-D)x+6D-1-\frac D x\right].}
+\]
+\end{theorem}
+\begin{proof}
+A convex quartic is nonnegative by evenness and convexity. Normalize its
+maximum to one. At a maximum of the Laplacian, average over the stabilizer.
+This preserves the objective and convexity without increasing the norm.
+Using axial coordinate $s$ and transverse radius $t$ gives
+$f=as^4+(y/2)s^2t^2+bt^4$ and objective $12a+Dy$.
+On a two-dimensional section the Hessian determinant is
+\[
+ 12ay s^4+(144ab-3y^2)s^2t^2+12by t^4 .
+\]
+The transverse eigenvalue is $ys^2+4bt^2$. The determinant and diagonal
+conditions, by completing a square, give exactly $a,b\ge0$ and
+$0\le y\le12\sqrt{ab}$. In particular $y\le6$ since the Hessian at $(1,1)$
+in direction $(1,-1)$ gives $12(a+b)-2y\ge0$ while $a+b+y/2\le4$.
+
+If $y=0$ the objective is at most 12. Otherwise fix $a,y$ and lower $b$
+to $y^2/(144a)$. This preserves convexity and the objective, and only reduces
+the pointwise values. Now write $A=\sqrt a$, $B=\sqrt b$, $x=A/B$.
+On the sphere the polynomial is
+$B^2[x^2z^2+6xz(1-z)+(1-z)^2]$, $z=s^2$.
+For $x\le1/3$ its maximum is $B^2$, giving an increasing optimal value
+$12(x^2+Dx)$. For $x\ge3$ the maximum is $A^2$, giving the decreasing value
+$12(1+D/x)$. In between the vertex is $(3x-1)/(6x-x^2-1)$ and the
+maximum is $8a/(6x-x^2-1)$.
+
+\head{Attainment}
+Take $a=(6x-x^2-1)/8$, $b=a/x^2$, $y=12a/x$. The objective gives the
+displayed formula and joins both exterior values continuously.
+The bracket has second derivative $-2-2D/x^3$ and derivatives
+$4$ at 1 and $-8D/9$ at 3. Hence the claimed root gives the unique maximum
+in this parameter. The value at 1 is $6d$, so $C(d)>6d$.
+\end{proof}
+\head{Size of the improvement}
+
+In the middle range $(A+B)^2\le8AB(1-AB)\le2$. In the outer ranges
+$A+B\le4/3$. Maximizing $12[(1-D)A^2+\sqrt2 DA]$ for $0\le A\le1$ gives
+$C(d)\le12\sqrt2 D+12(1-D)$ for $2\le d\le4$, and
+$C(d)\le6(d-1)^2/(D-1)=6d+6/(d-2)<6d+21/(d-1)$ for $d\ge5$. Thus $C(d)\le6d+6$ and $C(d)/d\to6$.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+$d$&2&3&4&5&8&24&64\\
+$C(d)$&16.2840&21.0764&26.2668&31.7356&48.9654&144.2721&384.0967\\\bottomrule
+\end{tabular}
+\end{center}
+These decimals are rounded using rational bisection and the derivative bound
+$6$ to the left of the maximizer.
+
+\parttitle{11 \quad COMPARISONS}{Directional identities and earlier bounds}
+Dropping convexity allows a larger Laplacian. To measure the difference,
+we first recover each transverse derivative from values on a circle.
+For orthonormal $u,v$ write $F_\pm(s)={f(\sqrt{1-s}\,u\pm\sqrt{s}\,v)}$
+and $G=F_++F_-$. On the plane, compare the coefficient of the squared
+transverse coordinate in a homogeneous expansion. For degrees four and six,
+respectively, the identities are
+\[
+ \begin{aligned}
+ \partial_v^2 f(u)&=4G(1/2)-2f(u)-2f(v),\\
+ \partial_v^2 f(u)&=-\tfrac{20}3 f(u)+8G(1/4)-\tfrac83 G(3/4)+2f(v).
+ \end{aligned}
+\]
+The radial derivatives are $12f(u)$ and $30f(u)$, so the corresponding
+Laplacian bounds are $12d$ and $30d$ times the norm. Applying the quartic
+bound again gives $360d^2$ for $\Delta^2$ on sextics. Reznick [1, Theorem
+4.14, p.~87] proves the general estimate $n^k(d)_{2k}$ in his notation
+($n$ variables, degree $d$, falling product). On p.~88 he mentions a value
+$\max\{1,n-2\}(d)_2$ at a point for the first Laplacian. For $n\ge3$ the
+negative homogenized Chebyshev polynomial realizes that value.
+
+\begin{proposition}[Unrestricted quartics]
+The Laplacian norm is $(2d^2+8d+26)/3$ for $2\le d\le7$ and
+$12d-24$ for $d\ge7$.
+\end{proposition}
+\begin{proof}
+Combining the repeated axial terms yields $M=|12-2D|+10D=\max(8d+4,12d-24)$.
+For $d\ge7$ the Chebyshev example gives equality. For $2\le d\le7$,
+the exact unrestricted norm is $(2d^2+8d+26)/3$. Indeed on $Q$ from
+Section 5 the Laplacian divided by four is $(D+3)Q(1)-DQ'(1)$.
+It equals $(D+6)^2Q(\alpha)/12-(d-1)^2Q(-1)/12$ for $\alpha=(6-D)/(6+D)$.
+The secant extremizer in Section 5 with this $\alpha$ gives equality.
+\end{proof}
+\head{Comparing projection estimates}
+For $f=f_4+|x|^2 f_2+|x|^4 f_0$ with harmonic subscripts, differentiation gives
+$\Delta f=4(d+2)|x|^2f_0+2(d+4)f_2$. The printed $2(d+2)$ on p.~351
+of Fang and Fawzi [3] in the second term is a typographical error.
+Their Proposition 5 gives bounds 2 and 10. The table compares two derived
+estimates $(10d+12)/(d+4)$ and $(8d+4)/(d+4)$, the directional estimate
+$1+(M+2d)/(2d+8)$, and exact values. On the sphere $f_4=f-\Delta f/(2d+8)+df_0/(d+4)$.
+This gives the directional estimate, also valid for $f_2$. Replacing $M$
+by $12d$ gives the second estimate. Bounding $f_4=f-f_2-f_0$ directly
+using the latter bound on $f_2$ adds two and gives the first.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$d$&First&Second&Directional&$B_{4,2}$&$|L_2(T_4)|$&$B_4$\\\midrule
+2&16/3&10/3&3&1&0&1\\
+3&6&4&24/7&14/9&16/21&64/35\\
+4&13/2&9/2&15/4&2&3/2&5/2\\
+7&82/11&60/11&48/11&22/7&240/77&128/33\\
+8&23/3&17/3&14/3&7/2&7/2&21/5\\
+24&9&7&46/7&253/42&253/42&575/91\\
+51&522/55&412/55&80/11&3920/561&3920/561&4160/583\\
+52&19/2&15/2&51/7&1275/182&1275/182&901/126\\
+64&163/17&129/17&126/17&1953/272&1953/272&1365/187\\\bottomrule
+\end{tabular}
+\end{center}
+
+\parttitle{12 \quad SCOPE AND SOURCES}{What the computations certify}
+The comparisons in Section 11 concern a single degree. Across degrees,
+the size of the largest coefficient and the sum of all absolute
+coefficients provide two useful scales for the general bound.
+For even $m=2n$, Fang and Fawzi [3, p.~352] give $m!(1+m!)^n$.
+The coefficient sum is included for scale. It is
+$((1+\sqrt2)^m+(1-\sqrt2)^m)/2$ by the signed recurrence.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$m$&Top coefficient&$M_m$&Coefficient sum&Factorial bound\\\midrule
+2&2&2&3&6\\
+4&8&8&17&15000\\
+6&32&48&99&269859859920\\
+8&128&256&577&$\simeq1.066\times10^{23}$\\
+10&512&1280&3363&$\simeq2.283\times10^{39}$\\
+12&2048&6912&19601&$\simeq5.786\times10^{60}$\\\bottomrule
+\end{tabular}
+\end{center}
+\head{What the earlier bounds measure}
+Saunderson [5, Section 2.1] bounds $B_4$ by 8 for quartic forms in four variables.
+His constant concerns the fourth harmonic. In that dimension the top
+component and the maximum both have norm $5/2$.
+
+On the binary cube, the layers of the Walsh expansion play a role similar
+to that of the spherical harmonics. Eskenazis and Ivanisvili [10, equations
+(48)--(50)] bound the layer projections by coefficient estimates.
+Slot and Laurent [4, Lemma 14 and Section 6, Theorem 32, arXiv v3]
+identify the dimension-uniform optimum. On the sphere the maximum
+principle also explains why a nonconstant component cannot attain its
+uniform bound in finite dimension.
+
+\head{Scope of the search}
+A search of arXiv, GitHub, and Zenodo on 29 December 2026 found no earlier statement of the sphere norm formulas and switching dimensions in Sections 1--5, the limiting kernel degree in Section 7, or the convex Laplacian constant in Section 10.
+
+\head{Proof boundaries}
+The mathematical arguments in Sections 1--11 are written proofs.
+Lean 4.37.1 checks cleared polynomial identities, the discrete coefficient
+budget step and strict mixture inequality, low-degree comparisons, the
+shifted discriminant identity, finite discriminants and radical comparisons.
+For the rational certificates it checks the primal inequalities on the
+supplied eigenvalue fractions, endpoint separations and the band elimination
+identities with positive pivots. The accompanying verifier derives those
+fractions from the vectors, uses dense moment matrices in a different basis,
+and reproduces the tables and Sturm counts. Translation from the continuous
+problem to these data, the sign interpretation, and the limiting arguments
+are outside the formalization. All reported computations use rational or
+integer arithmetic.
+
+The zero-axiom result concerns the 142 declarations explicitly listed in
+the three Lean modules. The four automatically generated \texttt{injEq}
+declarations are outside this count. In particular, Theorem 1 uses a
+written argument for harmonic extension, interpolation and strictness.
+
+\continuepage{References}
+{\setlength{\parskip}{9pt}\raggedright
+\par [1] B. Reznick. Uniform denominators in Hilbert's seventeenth problem.
+\emph{Math. Z.} 220, 75--97 (1995). \href{https://doi.org/10.1007/BF02572604}{doi:10.1007/BF02572604}.
+\par [2] B. Reznick. On the absence of uniform denominators in Hilbert's 17th
+problem. \emph{Proc. Amer. Math. Soc.} 133(10), 2829--2834 (2005).
+\href{https://arxiv.org/abs/math/0306163}{arXiv:math/0306163}.
+\par [3] K. Fang and H. Fawzi. The sum-of-squares hierarchy on the sphere
+and applications in quantum information theory. \emph{Math. Program.}
+190, 331--360 (2021). \href{https://doi.org/10.1007/s10107-020-01537-7}{doi:10.1007/s10107-020-01537-7}, \href{https://arxiv.org/abs/1908.05155}{arXiv:1908.05155}.
+\par [4] L. Slot and M. Laurent. Sum-of-squares hierarchies for binary polynomial
+optimization. \emph{Math. Program.} 197, 621--660 (2023).
+\href{https://doi.org/10.1007/s10107-021-01745-9}{doi:10.1007/s10107-021-01745-9}, \href{https://arxiv.org/abs/2011.04027}{arXiv:2011.04027}.
+\par [5] J. Saunderson. A convex form that is not a sum of squares.
+\emph{Math. Oper. Res.} 48(1), 569--582, 2023.
+\href{https://doi.org/10.1287/moor.2022.1273}{doi:10.1287/moor.2022.1273}, \href{https://arxiv.org/abs/2105.08432}{arXiv:2105.08432}.
+\par [6] A. Pfister and C. Scheiderer. An elementary proof of Hilbert's theorem on ternary quartics.
+\emph{J. Algebra} 371, 1--25 (2012). \href{https://arxiv.org/abs/1009.3144}{arXiv:1009.3144}.
+\par [7] \emph{Encyclopedia of Mathematics}.
+Markov--Bernstein-type inequalities.
+\url{https://encyclopediaofmath.org/wiki/Markov-Bernstein-type_inequalities}.
+\par [8] Scott Schubr. The sharp exponent in Reznick's theorem on uniform denominators.
+Zenodo, 23 December 2026.
+\href{https://doi.org/10.5281/zenodo.25556536}{doi:10.5281/zenodo.25556536}.
+\par [9] W. Markoff. \"Uber Polynome, die in einem gegebenen Intervalle
+m\"oglichst wenig von Null abweichen. \emph{Math. Ann.} 77, 213--258 (1916).
+\href{https://doi.org/10.1007/BF01456902}{doi:10.1007/BF01456902}.
+\par [10] A. Eskenazis and P. Ivanisvili. Polynomial inequalities on the Hamming cube.\newline
+\href{https://arxiv.org/abs/1902.02406}{arXiv:1902.02406}, equations (48)--(50).
+}
+\head{AI-Assistance Disclosure}
+{\small\AI}
+\end{document}
+

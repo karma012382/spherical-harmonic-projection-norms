@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite this software and its accompanying paper when using the results or certificates.
+title: Spherical harmonic projection norms and Chebyshev thresholds
+type: software
+authors:
+- name: KΛRMA Research
+version: 1.0.0
+date-released: '2026-12-29'
+license: MIT
+abstract: 'For a real form of degree m ≥ 2, the sharp bound on each harmonic projection across dimensions is the absolute value of the corresponding Chebyshev coefficient. Harmonic extension explains why the bound is strict in every finite dimension for positive component degrees. The paper gives exact switching dimensions for selected components, finite quartic kernel certificates and a limiting degree formula for squared zonal kernels. The archive includes a written proof, rational data, an exact Python verifier and Lean 4 proofs of the arithmetic parts.
+
+
+  AI-Assistance Disclosure
+
+
+  Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.'
