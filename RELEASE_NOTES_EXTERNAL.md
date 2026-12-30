@@ -11,7 +11,7 @@ Theorem 1 gives the harmonic extension proof. The paper distinguishes the sphere
 
 The archive contains the paper in source and PDF form, the certificates and both replay scripts. The README describes the formal proof boundary and gives the expected positive and negative test results. The zero-axiom result applies to the 142 explicitly listed Lean declarations (55 + 83 + 4). It excludes four automatically generated `injEq` declarations.
 
-The kernel guarantees are sufficient for sum-of-squares representations. They do not determine the optimal exponent among all representations.
+The kernel guarantees are sufficient for sum-of-squares representations. The optimal exponent among all representations remains open.
 
 ## AI-Assistance Disclosure
 
