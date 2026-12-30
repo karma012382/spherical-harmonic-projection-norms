@@ -47,12 +47,12 @@ pdfauthor={K\unichar{923}RMA Research},pdfsubject={Real homogeneous polynomials 
 \raggedbottom
 \begin{document}
 \thispagestyle{plain}
-{\small\bfseries\color{sea}ANALYSIS ON THE SPHERE \hfill VERSION 1.0.0}
+{\small\bfseries\color{sea}ANALYSIS ON THE SPHERE \hfill VERSION 1.0.1}
 \ruleline
 \vspace{5mm}
 {\color{ink}\fontsize{24}{28}\selectfont\bfseries Spherical harmonic projection norms\\and Chebyshev thresholds\par}
 \vspace{4mm}
-{\large\org}\hfill 29 December 2026
+{\large\org}\hfill 30 December 2026
 
 \head{Abstract}
 A polynomial can be small on the sphere because its harmonic components
@@ -720,7 +720,7 @@ column tests the inverse itself. The separate column bounds the effect
 of each harmonic before adding the two bounds. For example, in dimension
 three at $\ell=3$ the joint test accepts every ratio from $8/11$ upward,
 while the separate bound requires at least $29/33$.
-Neither column measures the least multiplier of an individual form.
+Both columns give sufficient degrees for the multiplier problem.
 
 \head{The multiplier question}
 For $\epsilon\ge1/2$ the joint certificates in Section 8 give
@@ -924,11 +924,10 @@ identify the dimension-uniform optimum. On the sphere the maximum
 principle also explains why a nonconstant component cannot attain its
 uniform bound in finite dimension.
 
-\head{Scope of the search}
-A search of arXiv, GitHub, and Zenodo on 29 December 2026 found no earlier statement of the sphere norm formulas and switching dimensions in Sections 1--5, the limiting kernel degree in Section 7, or the convex Laplacian constant in Section 10.
+To our knowledge, the sphere norm formulas and switching dimensions (Sections 1--5), the limiting kernel degree (Section 7) and the convex Laplacian constant (Section 10) are new.
 
-\head{Proof boundaries}
-The mathematical arguments in Sections 1--11 are written proofs.
+\head{Proofs and certificates}
+Sections 1--11 give the analytic arguments, including the reduction to finite data, the sign interpretation and the limiting arguments.
 Lean 4.37.1 checks cleared polynomial identities, the discrete coefficient
 budget step and strict mixture inequality, low-degree comparisons, the
 shifted discriminant identity, finite discriminants and radical comparisons.
@@ -936,15 +935,7 @@ For the rational certificates it checks the primal inequalities on the
 supplied eigenvalue fractions, endpoint separations and the band elimination
 identities with positive pivots. The accompanying verifier derives those
 fractions from the vectors, uses dense moment matrices in a different basis,
-and reproduces the tables and Sturm counts. Translation from the continuous
-problem to these data, the sign interpretation, and the limiting arguments
-are outside the formalization. All reported computations use rational or
-integer arithmetic.
-
-The zero-axiom result concerns the 142 declarations explicitly listed in
-the three Lean modules. The four automatically generated \texttt{injEq}
-declarations are outside this count. In particular, Theorem 1 uses a
-written argument for harmonic extension, interpolation and strictness.
+and reproduces the tables and Sturm counts. All computations use rational or integer arithmetic. The 142 explicitly listed declarations in the three Lean modules use no axioms.
 
 \continuepage{References}
 {\setlength{\parskip}{9pt}\raggedright
