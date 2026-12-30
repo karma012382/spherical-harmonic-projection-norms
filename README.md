@@ -40,7 +40,7 @@ pdflatex -halt-on-error -interaction=nonstopmode MANUSCRIPT.tex
 | ReadExample.lean | Standalone consumer deriving four statements from the exported results. |
 | verify.py | Exact coefficient comparisons, triangular harmonic projection, Sturm division, quadratic-field weights, forward differences, rational moment integration, dense elimination, convex bounds and table replay. |
 
-The Python code translates the polynomial vectors to eigenvalue fractions and checks those against the Lean inputs. The harmonic analysis, identification of the polynomial inequalities with norm bounds, sign and matrix interpretation, and passage to the limit are written arguments. The Lean code covers arithmetic within those arguments. It does not formalize the full analytic theorems. The optimal degree for the inverse test gives a sufficient exponent for a sum of squares. The actual worst-case exponent is unresolved here.
+The Python code translates the polynomial vectors to eigenvalue fractions and checks those against the Lean inputs. The harmonic analysis, identification of the polynomial inequalities with norm bounds, sign and matrix interpretation, and passage to the limit are written arguments. The Lean code covers arithmetic within those arguments. The optimal degree for the inverse test gives a sufficient exponent for a sum of squares. The actual worst-case exponent is unresolved here.
 
 ## Reading a certificate
 
